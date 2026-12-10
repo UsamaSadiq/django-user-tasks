@@ -12,6 +12,7 @@ class UserTasksConfig(AppConfig):
 
     name = 'user_tasks'
     verbose_name = 'User Tasks'
+    default_auto_field = 'django.db.models.AutoField'
 
     def ready(self):
         """

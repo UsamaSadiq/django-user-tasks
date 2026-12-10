@@ -20,6 +20,7 @@ classifiers = [
     'Framework :: Django',
     'Framework :: Django :: 4.2',
     'Framework :: Django :: 5.2',
+    'Framework :: Django :: 6.0',
     'Intended Audience :: Developers',
     'Natural Language :: English',
     'Programming Language :: Python :: 3',
@@ -58,6 +59,10 @@ test = [
 django42 = [
     {include-group = "test-base"},
     "Django>=4.2,<5.0",
+]
+django60 = [
+    {include-group = "test-base"},
+    "Django>=6.0,<6.1",
 ]
 quality = [
     {include-group = "doc"},
@@ -122,9 +127,11 @@ fallback_version = "0.0.0.dev0"
 [tool.uv]
 conflicts = [
     [{group = "test"}, {group = "django42"}],
+    [{group = "test"}, {group = "django60"}],
+    [{group = "django42"}, {group = "django60"}],
 ]
 constraint-dependencies = [
-    "Django<6.0",
+    "Django<7.0",
     "elasticsearch<7.14.0",
     "social-auth-app-django<6.0.0",
     "social-auth-core<5.0.0",
@@ -132,7 +139,9 @@ constraint-dependencies = [
 ]
 
 [tool.edx_lint]
-uv_constraints = []
+uv_constraints = [
+    "Django<7.0",
+]
 
 [tool.coverage.run]
 branch = true

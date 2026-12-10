@@ -21,6 +21,7 @@ classifiers = [
     'Framework :: Django :: 4.2',
     'Framework :: Django :: 5.2',
     'Framework :: Django :: 6.0',
+    'Framework :: Django :: 6.1',
     'Intended Audience :: Developers',
     'Natural Language :: English',
     'Programming Language :: Python :: 3',
@@ -63,6 +64,10 @@ django42 = [
 django60 = [
     {include-group = "test-base"},
     "Django>=6.0,<6.1",
+]
+django61 = [
+    {include-group = "test-base"},
+    "Django>=6.1,<6.2",
 ]
 quality = [
     {include-group = "doc"},
@@ -129,6 +134,9 @@ conflicts = [
     [{group = "test"}, {group = "django42"}],
     [{group = "test"}, {group = "django60"}],
     [{group = "django42"}, {group = "django60"}],
+    [{group = "test"}, {group = "django61"}],
+    [{group = "django42"}, {group = "django61"}],
+    [{group = "django60"}, {group = "django61"}],
 ]
 constraint-dependencies = [
     "Django<7.0",

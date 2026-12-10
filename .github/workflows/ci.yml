@@ -15,7 +15,7 @@ jobs:
         python-version:
         - '3.12'
         toxenv: [django42-celery53-drflatest, django52-celery54-drflatest,
-          django60-celery54-drflatest, quality, docs]
+          django60-celery54-drflatest, django61-celery54-drflatest, quality, docs]
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
